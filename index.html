@@ -45,6 +45,19 @@
   .step .n{font-size:34px;font-weight:800;color:var(--accent)}
   .step h3{margin:10px 0 8px;font-size:18px}
   .step p{color:var(--muted);font-size:15px}
+  .demo{margin-top:52px;border:1px solid var(--line);border-radius:18px;background:#fff;box-shadow:0 18px 44px rgba(23,19,33,.07);overflow:hidden;text-align:left}
+  .demo .tabs{display:flex;flex-wrap:wrap;gap:6px;padding:14px 16px;border-bottom:1px solid var(--line);background:var(--soft)}
+  .demo .tab{border:1px solid transparent;background:transparent;padding:9px 15px;border-radius:999px;font-size:14px;font-weight:700;color:var(--muted);cursor:pointer;font-family:inherit}
+  .demo .tab[aria-selected="true"]{background:#fff;border-color:var(--line);color:var(--accent)}
+  .demo .panel{display:none;padding:30px}
+  .demo .panel.active{display:block}
+  .demo .panel h3{font-size:23px;margin-bottom:10px;letter-spacing:-.01em}
+  .demo .panel p{color:var(--muted);max-width:680px}
+  .demo .metrics{display:flex;gap:14px;flex-wrap:wrap;margin-top:22px}
+  .demo .metric{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:14px 18px;min-width:150px}
+  .demo .metric b{display:block;font-size:20px;color:var(--accent)}
+  .demo .metric span{font-size:13px;color:var(--muted)}
+  .demo .note{padding:0 30px 22px;font-size:13px;color:var(--muted)}
   .en{background:var(--soft)}
   .en p{color:var(--muted);font-size:17px;max-width:760px}
   footer{border-top:1px solid var(--line);padding:44px 0 56px;color:var(--muted);font-size:15px}
@@ -73,7 +86,53 @@
     <a class="btn primary" href="mailto:contato@prism.work.gd">Falar com a Prism</a>
     <a class="btn ghost" href="#shield">Conhecer o Shield Money</a>
   </div>
+
+  <div class="demo">
+    <div class="tabs" role="tablist">
+      <button class="tab" role="tab" aria-selected="true" data-panel="p-shield">Shield Money</button>
+      <button class="tab" role="tab" aria-selected="false" data-panel="p-output">Prism Output</button>
+      <button class="tab" role="tab" aria-selected="false" data-panel="p-advocacia">Advocacia</button>
+      <button class="tab" role="tab" aria-selected="false" data-panel="p-construcao">Construção</button>
+      <button class="tab" role="tab" aria-selected="false" data-panel="p-startups">Startups</button>
+    </div>
+    <div class="panel active" id="p-shield">
+      <h3>Risco de coação no Pix, decidido em tempo real</h3>
+      <p>Sinais do dispositivo e da transação viram uma decisão antes da liquidação: liberar, criar atrito ou barrar — sem travar o Pix do cliente se algo falhar.</p>
+      <div class="metrics"><div class="metric"><b>&lt; 200 ms</b><span>tempo de resposta</span></div><div class="metric"><b>SDK / API</b><span>integração</span></div><div class="metric"><b>Fail-open</b><span>por desenho</span></div></div>
+    </div>
+    <div class="panel" id="p-output">
+      <h3>Fechamento pronto para assinatura</h3>
+      <p>Agentes coletam, conferem e preparam; sua equipe recebe o trabalho com as exceções apontadas, pronto para revisar e assinar.</p>
+      <div class="metrics"><div class="metric"><b>Revisão humana</b><span>antes de sair</span></div><div class="metric"><b>Exceções</b><span>apontadas</span></div><div class="metric"><b>Trilha</b><span>de conferência</span></div></div>
+    </div>
+    <div class="panel" id="p-advocacia">
+      <h3>Nenhum prazo esquecido</h3>
+      <p>Prazos, triagem documental e primeira versão da peça pronta para revisar, com o cliente informado sem travar a equipe.</p>
+      <div class="metrics"><div class="metric"><b>Prazos</b><span>sob controle</span></div><div class="metric"><b>Minutas</b><span>para revisar</span></div><div class="metric"><b>Honorários</b><span>acompanhados</span></div></div>
+    </div>
+    <div class="panel" id="p-construcao">
+      <h3>IA para planejar a obra</h3>
+      <p>A partir do projeto, orçamento e etapas, nossa tecnologia ajuda a montar e ajustar o plano: sequência de execução, cronograma, material e mão de obra por fase, e riscos de atraso.</p>
+      <div class="metrics"><div class="metric"><b>Cronograma</b><span>por fase</span></div><div class="metric"><b>Custo</b><span>acompanhado</span></div><div class="metric"><b>Riscos</b><span>de atraso</span></div></div>
+    </div>
+    <div class="panel" id="p-startups">
+      <h3>Do MVP à escala</h3>
+      <p>Produto, automação e segurança desde o começo, com arquitetura pronta para crescer sem reescrever tudo na primeira rodada de escala.</p>
+      <div class="metrics"><div class="metric"><b>MVP</b><span>em produção</span></div><div class="metric"><b>IA</b><span>integrada</span></div><div class="metric"><b>Pagamentos</b><span>seguros</span></div></div>
+    </div>
+    <p class="note">Exemplo ilustrativo das frentes da Prism.</p>
+  </div>
 </div>
+<script>
+document.querySelectorAll('.demo .tab').forEach(function(tab){
+  tab.addEventListener('click',function(){
+    document.querySelectorAll('.demo .tab').forEach(function(t){t.setAttribute('aria-selected','false')});
+    document.querySelectorAll('.demo .panel').forEach(function(p){p.classList.remove('active')});
+    tab.setAttribute('aria-selected','true');
+    document.getElementById(tab.dataset.panel).classList.add('active');
+  });
+});
+</script>
 
 <section id="shield"><div class="wrap">
   <span class="tag">Shield Money</span>
